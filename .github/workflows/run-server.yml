@@ -18,7 +18,7 @@ jobs:
       - name: Cleanup old runs
         env:
           GH_TOKEN: ${{ secrets.APISERVER }}
-          OWNER: huydepayqiu119-cpu
+          OWNER: acc21002828-spec
           REPO: github-server-api
         run: |
           curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.v3+json" "https://api.github.com/repos/$OWNER/$REPO/actions/workflows/run-server.yml/runs?status=completed&per_page=100" | python3 -c "import json,sys; [print(r['id']) for r in json.load(sys.stdin).get('workflow_runs',[])]" | while read id; do
@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: huydepayqiu119-cpu/server-api
+          repository: acc21002828-spec/server-api
           token: ${{ secrets.APISERVER }}
           fetch-depth: 0
 
@@ -77,13 +77,13 @@ jobs:
           FILE_SHA=$(curl -s \
             -H "Authorization: Bearer ${{ secrets.APISERVER }}" \
             -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/repos/huydepayqiu119-cpu/github-server-api/contents/ip.txt \
+            https://api.github.com/repos/acc21002828-spec/github-server-api/contents/ip.txt \
             | jq -r '.sha')
 
           curl -s -X PUT \
             -H "Authorization: Bearer ${{ secrets.APISERVER }}" \
             -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/repos/huydepayqiu119-cpu/github-server-api/contents/ip.txt \
+            https://api.github.com/repos/acc21002828-spec/github-server-api/contents/ip.txt \
             -d "{\"message\":\"update url: $NGROK_URL\",\"content\":\"$(echo -n "$NGROK_URL" | base64 -w 0)\",\"sha\":\"$FILE_SHA\"}" > /dev/null 2>&1
 
           EARLY_LOG=$(cat /tmp/server.log | head -c 3000)
@@ -124,10 +124,9 @@ jobs:
         env:
           PORT: 25565
           GITHUB_TOKEN: ${{ secrets.APISERVER }}
-          GITHUB_OWNER: huydepayqiu119-cpu
+          GITHUB_OWNER: acc21002828-spec
           GITHUB_REPO: github-server-api
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-          LOBFILE_API_KEYS: ${{ secrets.LOBFILE_API_KEYS }}
           NGROK_TOKEN: ${{ secrets.NGROK_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
